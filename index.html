@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Appel</title>
+<style>
+body{font-family:-apple-system,sans-serif;text-align:center;padding:40px 16px}
+a{display:block;margin:24px auto;padding:22px;font-size:26px;background:#1a7f37;color:#fff;border-radius:14px;text-decoration:none}
+</style>
+</head>
+<body>
+<p>Appel</p>
+<a id="a" href="#">Appeler</a>
+<script>
+var n=decodeURIComponent(location.hash.slice(1)).replace(/[^0-9+]/g,"");
+var a=document.getElementById("a");
+if(n){a.href="tel:"+n;a.textContent="Appeler "+n;location.href="tel:"+n}
+else{a.textContent="Aucun numero"}
+</script>
+</body>
+</html>
