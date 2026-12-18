@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SMS</title>
+<style>
+body{font-family:-apple-system,sans-serif;text-align:center;padding:40px 16px}
+a{display:block;margin:24px auto;padding:22px;font-size:26px;background:#0b63ce;color:#fff;border-radius:14px;text-decoration:none}
+p{font-size:18px;color:#333}
+</style>
+</head>
+<body>
+<p>SMS</p>
+<a id="a" href="#">Ecrire un SMS</a>
+<p id="t"></p>
+<script>
+var h=decodeURIComponent(location.hash.slice(1));
+var i=h.indexOf("|");
+var n=(i<0?h:h.slice(0,i)).replace(/[^0-9+]/g,"");
+var t=i<0?"":h.slice(i+1);
+var sep=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)?"&":"?";
+var a=document.getElementById("a");
+if(n){var u="sms:"+n+(t?sep+"body="+encodeURIComponent(t):"");a.href=u;a.textContent="SMS au "+n;document.getElementById("t").textContent=t;location.href=u}
+else{a.textContent="Aucun numero"}
+</script>
+</body>
+</html>
